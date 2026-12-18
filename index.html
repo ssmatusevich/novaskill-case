@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>NovaSkill: отчёт по отделу продаж</title>
+  <meta name="description" content="Интерактивный отчёт для коммерческого директора NovaSkill: динамика заявок, разбор аутсорса, воронки и расчёт собственного штата.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preload" href="./fonts/pt-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/pt-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./js/boot.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <div class="page-shell">
+    <div class="main-sheet">
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <a class="brand-link" href="#top" aria-label="NovaSkill, в начало отчёта">
+            <span class="brand-mark" aria-hidden="true">NS</span>
+            <span class="brand-text">
+              <span class="brand-name">NovaSkill</span>
+              <span class="brand-sub">Отчёт для коммерческого директора</span>
+            </span>
+          </a>
+
+          <nav class="topbar-nav" aria-label="Разделы отчёта">
+            <a href="#flow">Динамика</a>
+            <a href="#outsource">Аутсорс</a>
+            <a href="#funnel">Воронка</a>
+            <a href="#staffing">Штат</a>
+            <a href="#verdict">Решение</a>
+          </nav>
+
+          <a class="btn btn-primary btn-topbar" href="#verdict" data-open-verdict>
+            Показать рекомендацию
+          </a>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="reading-progress-bar"></div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <!-- Экран 1: Hero & Executive Verdict Banner -->
+        <section class="hero-section" id="top" aria-labelledby="hero-heading">
+          <div class="container">
+            <div class="hero-grid">
+              <div>
+                <div class="hero-meta-row">
+                  <span class="meta-pill meta-pill-accent">Краткий управленческий разбор</span>
+                  <span class="meta-pill">Данные июня, июля и августа</span>
+                </div>
+
+                <h1 class="hero-title" id="hero-heading">
+                  Свой отдел продаж NovaSkill: 10 человек в базе, 12 с резервом
+                </h1>
+
+                <p class="hero-lead">
+                  Запускайте переход поэтапно через вечернее ядро на графике 5/2. Такой штат закрывает 48 полезных часов в день при 7 менеджерах в смене. Двухдневные пики запусков закрывает временное усиление.
+                </p>
+
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="#verdict" data-open-verdict>
+                    Показать рекомендацию
+                  </a>
+                  <a class="btn btn-secondary" href="#staffing">
+                    Открыть калькулятор штата
+                  </a>
+                </div>
+              </div>
+
+              <figure class="hero-visual-frame">
+                <img
+                  class="hero-visual-img"
+                  src="./assets/hero-evening-wave.webp"
+                  alt="Архитектурная сцена вечерней волны обращений: рост потока к вечеру и один опорный блок вечерней смены"
+                  width="1344"
+                  height="756"
+                  decoding="async"
+                >
+                <figcaption class="hero-visual-caption">
+                  <strong>Вечернее окно 18:30–22:30</strong>
+                  <span class="tabular">64% всех обращений за 4 часа</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="trigger-strip" aria-label="Главные факты отчёта">
+              <div class="trigger-cell">
+                <p class="trigger-value tabular is-petrol">+91%</p>
+                <p class="trigger-label">
+                  Рост тёплых контактов за лето: с 92 в июне до 176 в день в августе. Горячие заявки удвоились с 9 до 18.
+                </p>
+              </div>
+              <div class="trigger-cell">
+                <p class="trigger-value tabular is-signal">8 ч 40 мин</p>
+                <p class="trigger-label">
+                  Медиана первого ответа у аутсорса. За 15 минут отвечают только на 6% обращений. На 65% первым срабатывает автоответ.
+                </p>
+              </div>
+              <div class="trigger-cell">
+                <p class="trigger-value tabular">57,0 ч / 48 ч</p>
+                <p class="trigger-label">
+                  Подрядчик фиксирует на 18,8% больше расчётной потребности. Треть смены уходит на утренние дозвоны.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран 2: Динамика потока и переключатель периода (Интерактив №1) -->
+        <section class="section-light" id="flow" aria-labelledby="flow-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="section-kicker">Динамика входящего потока</p>
+              <span class="section-rule scroll-scale-rule" aria-hidden="true"></span>
+              <h2 class="section-title" id="flow-heading">
+                <span class="mask-line"><span>Поток почти удвоился за два месяца.</span></span>
+                <span class="mask-line">
+                  <span>
+                    Запуски поднимают его до
+                    <span class="route-underline">
+                      <span class="route-underline-text">690 контактов</span>
+                      <svg class="route-underline-svg" aria-hidden="true" viewBox="0 0 220 16" fill="none" preserveAspectRatio="none">
+                        <path class="route-underline-path" d="M3 12C58 5 148 3.5 217 10.5" stroke="#9E4B1F" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+              </h2>
+              <p class="section-lead">
+                Переключайте месяцы, чтобы сравнить спокойный июнь, июль и август. Соотношение тёплых контактов к горячим остаётся стабильным: около 9–10 к 1.
+              </p>
+            </div>
+
+            <div class="controls-bar">
+              <div class="segmented" role="group" aria-label="Выбор месяца отчёта">
+                <button type="button" class="segmented-btn" data-period-btn="june" aria-pressed="false">Июнь</button>
+                <button type="button" class="segmented-btn" data-period-btn="july" aria-pressed="false">Июль</button>
+                <button type="button" class="segmented-btn is-active" data-period-btn="august" aria-pressed="true">Август</button>
+              </div>
+              <p class="sr-only" id="period-live-status" aria-live="polite">
+                Август: 176 тёплых контактов и 18 горячих заявок в день.
+              </p>
+            </div>
+
+            <div class="flow-layout">
+              <div class="panel">
+                <div class="kpi-grid">
+                  <div class="kpi-box">
+                    <p class="kpi-label">Новые тёплые контакты в день</p>
+                    <p class="kpi-value tabular is-petrol" id="kpi-warm-val" data-numeric-val="176">176</p>
+                    <p class="kpi-sub" id="kpi-warm-delta">+91% к июню (+39% к июлю)</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Горячие заявки в день</p>
+                    <p class="kpi-value tabular is-copper" id="kpi-hot-val" data-numeric-val="18">18</p>
+                    <p class="kpi-sub" id="kpi-hot-delta">+100% к июню (+29% к июлю)</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Тёплых на 1 горячую заявку</p>
+                    <p class="kpi-value tabular" id="kpi-ratio-val" data-numeric-val="9.8">9,8</p>
+                    <p class="kpi-sub">Структура спроса держится ровно</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Вечернее окно 18:30–22:30 (64%)</p>
+                    <p class="kpi-value tabular">
+                      <span id="kpi-evening-warm" data-numeric-val="113">113</span> / <span id="kpi-evening-hot" data-numeric-val="12">12</span>
+                    </p>
+                    <p class="kpi-sub">Тёплых и горячих за 4 вечерних часа</p>
+                  </div>
+                </div>
+
+                <div class="period-note-box stack-slot">
+                  <p data-period-note="june" aria-hidden="true">
+                    Спокойный летний фон. Поток держится на уровне 92 тёплых контактов и 9 горячих заявок в день.
+                  </p>
+                  <p data-period-note="july" aria-hidden="true">
+                    Тёплый поток вырос на 38% к июню. Горячие заявки прибавили 56%. Вечерняя очередь начинает расти.
+                  </p>
+                  <p data-period-note="august" class="is-active" aria-hidden="false">
+                    Поток почти удвоился за два месяца: +91% по тёплым контактам и +100% по горячим заявкам к июню.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="chart-head">
+                  <h3 class="chart-title">Среднедневной поток по месяцам</h3>
+                  <div class="chart-legend" aria-hidden="true">
+                    <span class="legend-item"><span class="legend-swatch swatch-petrol"></span>Тёплые</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-copper"></span>Горячие</span>
+                  </div>
+                </div>
+
+                <svg
+                  id="flow-svg"
+                  class="flow-svg"
+                  viewBox="0 0 560 304"
+                  role="img"
+                  aria-labelledby="flow-svg-title flow-svg-desc"
+                >
+                  <title id="flow-svg-title">Рост дневного потока с июня по август</title>
+                  <desc id="flow-svg-desc">Тёплые контакты выросли с 92 в июне до 127 в июле и 176 в августе. Горячие заявки выросли с 9 до 14 и 18 в день.</desc>
+
+                  <!-- Заголовок активного периода и сетка верхней панели (Тёплые, шкала 0..200) -->
+                  <text x="12" y="16" class="chart-micro">Тёплые контакты в день</text>
+                  <text x="548" y="16" text-anchor="end" class="chart-micro" data-chart-active-label>
+                    Август: 176 тёплых и 18 горячих в день
+                  </text>
+                  <line x1="12" y1="162" x2="548" y2="162" stroke="#D4D9D4" stroke-width="1"/>
+                  <line x1="12" y1="102" x2="548" y2="102" stroke="#EAECE8" stroke-width="1" stroke-dasharray="4 4"/>
+
+                  <!-- Сетка нижней панели (Горячие, шкала 0..22) -->
+                  <text x="12" y="192" class="chart-micro">Горячие заявки в день</text>
+                  <line x1="12" y1="264" x2="548" y2="264" stroke="#D4D9D4" stroke-width="1"/>
+
+                  <!-- Июнь -->
+                  <g class="chart-month-group" data-chart-period="june" role="button" tabindex="0" aria-pressed="false" aria-label="Показать июнь: 92 тёплых и 9 горячих в день">
+                    <rect class="chart-month-bg" x="28" y="34" width="154" height="258" rx="10"/>
+                    <rect class="chart-bar-warm" x="68" y="107" width="74" height="55" rx="6"/>
+                    <text x="105" y="99" text-anchor="middle" class="chart-num">92</text>
+                    <rect class="chart-bar-hot" x="68" y="238" width="74" height="26" rx="5"/>
+                    <text x="105" y="230" text-anchor="middle" class="chart-num">9</text>
+                    <text x="105" y="284" text-anchor="middle" class="chart-axis">Июнь</text>
+                  </g>
+
+                  <!-- Июль -->
+                  <g class="chart-month-group" data-chart-period="july" role="button" tabindex="0" aria-pressed="false" aria-label="Показать июль: 127 тёплых и 14 горячих в день">
+                    <rect class="chart-month-bg" x="203" y="34" width="154" height="258" rx="10"/>
+                    <rect class="chart-bar-warm" x="243" y="86" width="74" height="76" rx="6"/>
+                    <text x="280" y="78" text-anchor="middle" class="chart-num">127</text>
+                    <rect class="chart-bar-hot" x="243" y="224" width="74" height="40" rx="5"/>
+                    <text x="280" y="216" text-anchor="middle" class="chart-num">14</text>
+                    <text x="280" y="284" text-anchor="middle" class="chart-axis">Июль</text>
+                  </g>
+
+                  <!-- Август -->
+                  <g class="chart-month-group is-active" data-chart-period="august" role="button" tabindex="0" aria-pressed="true" aria-label="Показать август: 176 тёплых и 18 горячих в день">
+                    <rect class="chart-month-bg" x="378" y="34" width="154" height="258" rx="10"/>
+                    <rect class="chart-bar-warm" x="418" y="56" width="74" height="106" rx="6"/>
+                    <text x="455" y="48" text-anchor="middle" class="chart-num">176</text>
+                    <rect class="chart-bar-hot" x="418" y="212" width="74" height="52" rx="5"/>
+                    <text x="455" y="204" text-anchor="middle" class="chart-num">18</text>
+                    <text x="455" y="284" text-anchor="middle" class="chart-axis">Август</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="peak-band" aria-label="Сравнение с двухдневным пиком запуска">
+              <div>
+                <p class="peak-title">Пик запуска длится 2 дня и кратно превышает фон</p>
+                <p class="peak-text">
+                  Постоянный штат под такой всплеск потребует 17–28 ставок и будет простаивать 28 дней в месяц. Штат считаем под стабильный фон. Двухдневные запуски закрываем временным усилением.
+                </p>
+              </div>
+              <div class="peak-metrics">
+                <div class="peak-stat">
+                  <p class="peak-stat-val tabular">420</p>
+                  <p class="peak-stat-lbl">тёплых в среднем (×2,4 к августу)</p>
+                </div>
+                <div class="peak-stat">
+                  <p class="peak-stat-val tabular">690</p>
+                  <p class="peak-stat-lbl">тёплых на пике (×3,9 к августу)</p>
+                </div>
+                <div class="peak-stat">
+                  <p class="peak-stat-val tabular">86</p>
+                  <p class="peak-stat-lbl">горячих на пике (×4,8, соотношение 8,0:1)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран 3: Sticky Split-Screen Scrollytelling «Почему ломается аутсорс» -->
+        <section class="section-dark" id="outsource" aria-labelledby="outsource-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="section-kicker">Разбор текущего аутсорса</p>
+              <h2 class="section-title" id="outsource-heading">
+                <span class="mask-line"><span>Подрядчик тратит 57 часов в день.</span></span>
+                <span class="mask-line"><span>Первый ответ приходит через 8 ч 40 мин</span></span>
+              </h2>
+              <p class="section-lead">
+                Проблема вызвана графиком смен. Листайте три главы, чтобы увидеть, где теряются горячие и тёплые заявки.
+              </p>
+            </div>
+
+            <div class="story-track">
+              <div class="story-chapters">
+                <article class="story-chapter is-active" id="story-evening" data-story-chapter>
+                  <p class="story-step-tag">Глава 01</p>
+                  <h3>64% обращений приходят за четыре вечерних часа</h3>
+                  <div class="story-figure-row">
+                    <span class="story-figure tabular">64%</span>
+                    <span class="story-figure-sub">потока с 18:30 до 22:30, 7 дней в неделю</span>
+                  </div>
+                  <p>
+                    В обычный день августа за четыре вечерних часа поступает около 113 тёплых контактов и 12 горячих заявок. В выходные пик сохраняется.
+                  </p>
+                  <p>
+                    Когда отдел работает по стандартному дневному расписанию, две трети дневного спроса попадают в пустую смену.
+                  </p>
+                </article>
+
+                <article class="story-chapter" id="story-sla" data-story-chapter>
+                  <p class="story-step-tag">Глава 02</p>
+                  <h3>Медиана первого ответа выросла до 8 ч 40 мин</h3>
+                  <div class="story-figure-row">
+                    <span class="story-figure tabular">6%</span>
+                    <span class="story-figure-sub">ответов за 15 минут при 65% автоответов</span>
+                  </div>
+                  <p>
+                    За 15 минут живой менеджер успевает ответить только на 6% обращений. В пределах трёх рабочих часов закрывают лишь 34%.
+                  </p>
+                  <p>
+                    На 65% входящих сначала отвечает автоматика. Клиент оставляет заявку в 20:00. Первый звонок он получает на следующее утро.
+                  </p>
+                </article>
+
+                <article class="story-chapter" id="story-paradox" data-story-chapter>
+                  <p class="story-step-tag">Глава 03</p>
+                  <h3>Аутсорс тратит на 18,8% больше нормы на остывшую очередь</h3>
+                  <div class="story-figure-row">
+                    <span class="story-figure tabular">57,0 ч</span>
+                    <span class="story-figure-sub">факта в день против расчётной нормы 48 ч (+18,8%)</span>
+                  </div>
+                  <p>
+                    В штате подрядчика 12 менеджеров. В смене в среднем работают 9,2 человека с активностью 6,2 часа в день. Команда фиксирует 57,0 ч активности ежедневно.
+                  </p>
+                  <p>
+                    Треть этого времени (34,4%, или 128 минут на менеджера) уходит на 883 утренние попытки дозвона по остывшей вечерней очереди со средней длительностью 1,33 минуты. Дополнительно команда отправляет 1&nbsp;086 сообщений в день (118 сообщений/день на менеджера).
+                  </p>
+                </article>
+              </div>
+
+              <div class="story-stage" data-story-stage>
+                <div class="story-canvas">
+                  <img
+                    class="story-backdrop-img"
+                    src="./assets/story-load-texture.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width="1344"
+                    height="756"
+                    decoding="async"
+                  >
+                  <div class="story-backdrop-scrim" aria-hidden="true"></div>
+
+                  <!-- Сцена 01: Профиль 24 часов -->
+                  <div class="story-scene is-active" data-story-scene="evening" aria-hidden="false">
+                    <svg viewBox="0 0 520 290" role="img" aria-label="Распределение обращений по часам суток: 64% приходят с 18:30 до 22:30">
+                      <text x="18" y="28" class="svg-dark-title">Профиль входящих обращений за 24 часа</text>
+                      <text x="18" y="48" class="svg-dark-muted">36% идут за 20 часов. 64% сжаты в 4 вечерних часа</text>
+
+                      <!-- Подсветка вечерней зоны 18:30-22:30 -->
+                      <rect x="348" y="64" width="114" height="176" rx="8" fill="rgba(232,141,90,0.14)" stroke="rgba(232,141,90,0.45)" stroke-width="1"/>
+                      <text x="405" y="82" text-anchor="middle" class="svg-dark-copper">64% потока</text>
+                      <text x="405" y="98" text-anchor="middle" class="svg-dark-muted">18:30–22:30</text>
+
+                      <!-- Базовая ось -->
+                      <line class="svg-dark-axis" x1="18" y1="240" x2="502" y2="240" stroke="rgba(226,234,242,0.28)" stroke-width="1"/>
+
+                      <!-- 12 двухчасовых столбиков -->
+                      <rect x="26" y="226" width="26" height="14" rx="3" fill="#3B5B66"/>
+                      <rect x="64" y="228" width="26" height="12" rx="3" fill="#3B5B66"/>
+                      <rect x="102" y="224" width="26" height="16" rx="3" fill="#3B5B66"/>
+                      <rect x="140" y="218" width="26" height="22" rx="3" fill="#3B5B66"/>
+                      <rect x="178" y="212" width="26" height="28" rx="3" fill="#477481"/>
+                      <rect x="216" y="210" width="26" height="30" rx="3" fill="#477481"/>
+                      <rect x="254" y="206" width="26" height="34" rx="3" fill="#477481"/>
+                      <rect x="292" y="198" width="26" height="42" rx="3" fill="#5AC4CC" opacity="0.72"/>
+                      <rect x="356" y="122" width="44" height="118" rx="5" fill="#E88D5A"/>
+                      <rect x="408" y="108" width="44" height="132" rx="5" fill="#E88D5A"/>
+                      <rect x="468" y="216" width="26" height="24" rx="3" fill="#3B5B66"/>
+
+                      <!-- Подписи часов -->
+                      <text x="39" y="260" text-anchor="middle" class="svg-dark-muted">00:00</text>
+                      <text x="153" y="260" text-anchor="middle" class="svg-dark-muted">08:00</text>
+                      <text x="267" y="260" text-anchor="middle" class="svg-dark-muted">14:00</text>
+                      <text x="405" y="260" text-anchor="middle" class="svg-dark-copper">18:30–22:30</text>
+                      <text x="481" y="260" text-anchor="middle" class="svg-dark-muted">24:00</text>
+                      <text x="18" y="280" class="svg-dark-teal">Август: ≈ 113 тёплых и 12 горячих за один вечер</text>
+                    </svg>
+                  </div>
+
+                  <!-- Сцена 02: SLA-шкала -->
+                  <div class="story-scene" data-story-scene="sla" aria-hidden="true">
+                    <svg viewBox="0 0 520 290" role="img" aria-label="Скорость первого ответа: 6% за 15 минут, 34% за 3 рабочих часа, 65% автоответ, медиана 8 часов 40 минут">
+                      <text x="18" y="28" class="svg-dark-title">Скорость первого контакта у аутсорса</text>
+                      <text x="18" y="48" class="svg-dark-muted">Доля заявок по времени реакции и автоматизации</text>
+
+                      <!-- Полоса 1: 15 минут -->
+                      <text x="18" y="84" class="svg-dark-muted">Живой ответ до 15 минут</text>
+                      <text x="500" y="84" text-anchor="end" class="svg-dark-copper">6%</text>
+                      <rect class="svg-dark-track" x="18" y="92" width="482" height="16" rx="4" fill="rgba(244,246,248,0.10)"/>
+                      <rect x="18" y="92" width="29" height="16" rx="4" fill="#E88D5A"/>
+
+                      <!-- Полоса 2: 3 рабочих часа -->
+                      <text x="18" y="134" class="svg-dark-muted">Живой ответ до 3 рабочих часов</text>
+                      <text x="500" y="134" text-anchor="end" class="svg-dark-teal">34%</text>
+                      <rect class="svg-dark-track" x="18" y="142" width="482" height="16" rx="4" fill="rgba(244,246,248,0.10)"/>
+                      <rect x="18" y="142" width="164" height="16" rx="4" fill="#5AC4CC"/>
+
+                      <!-- Полоса 3: Автоответ -->
+                      <text x="18" y="184" class="svg-dark-muted">Первым отвечает только автоматика</text>
+                      <text x="500" y="184" text-anchor="end" class="svg-dark-copper">65%</text>
+                      <rect class="svg-dark-track" x="18" y="192" width="482" height="16" rx="4" fill="rgba(244,246,248,0.10)"/>
+                      <rect x="18" y="192" width="313" height="16" rx="4" fill="#E88D5A" opacity="0.88"/>
+
+                      <!-- Итоговая плашка медианы -->
+                      <rect x="18" y="226" width="482" height="48" rx="10" fill="rgba(232,141,90,0.14)" stroke="rgba(232,141,90,0.42)" stroke-width="1"/>
+                      <text x="34" y="247" class="svg-dark-muted">Медиана первого касания менеджером</text>
+                      <text x="34" y="264" class="svg-dark-muted">Вечерняя заявка в 20:00 ждёт утреннюю смену</text>
+                      <text x="484" y="256" text-anchor="end" class="svg-dark-copper">8 ч 40 мин</text>
+                    </svg>
+                  </div>
+
+                  <!-- Сцена 03: Парадокс 57 vs 48 ч -->
+                  <div class="story-scene" data-story-scene="paradox" aria-hidden="true">
+                    <svg viewBox="0 0 520 290" role="img" aria-label="Сравнение времени: 57 часов факта у аутсорса против 48 часов потребности, 19,6 часа уходят на 883 попытки дозвона">
+                      <text x="18" y="28" class="svg-dark-title">Баланс часов в день: факт против потребности</text>
+                      <text x="18" y="48" class="svg-dark-muted">9,2 из 12 менеджеров × 6,2 ч = 57,0 ч (+18,8% к норме)</text>
+
+                      <!-- Потребность 48 ч -->
+                      <text x="18" y="88" class="svg-dark-muted">Расчётная потребность в день</text>
+                      <text x="500" y="88" text-anchor="end" class="svg-dark-teal">48,0 ч</text>
+                      <rect class="svg-dark-track" x="18" y="96" width="482" height="26" rx="6" fill="rgba(244,246,248,0.08)"/>
+                      <rect x="18" y="96" width="386" height="26" rx="6" fill="#5AC4CC"/>
+
+                      <!-- Факт 57,0 ч (разбивка: 37,4 ч прочая работа + 19,6 ч дозвоны) -->
+                      <text x="18" y="148" class="svg-dark-muted">Зафиксировано у аутсорса</text>
+                      <text x="500" y="148" text-anchor="end" class="svg-dark-copper">57,0 ч (+9,0 ч)</text>
+                      <rect class="svg-dark-track" x="18" y="158" width="482" height="26" rx="6" fill="rgba(244,246,248,0.08)"/>
+                      <rect x="18" y="158" width="300" height="26" rx="6" fill="#4C7D88"/>
+                      <rect x="320" y="158" width="158" height="26" rx="6" fill="#E88D5A"/>
+
+                      <!-- Вертикальные маркеры нормы 48 ч строго по полосам (без пересечения текста) -->
+                      <line class="svg-norm-line" x1="404" y1="92" x2="404" y2="126" stroke="#F4F6F8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                      <line class="svg-norm-line" x1="404" y1="154" x2="404" y2="190" stroke="#F4F6F8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                      <text x="404" y="201" text-anchor="middle" class="svg-dark-muted">48 ч</text>
+
+                      <!-- Легенда сегмента дозвонов -->
+                      <rect class="svg-dark-box" x="18" y="210" width="482" height="62" rx="10" fill="rgba(21,31,45,0.85)" stroke="rgba(226,234,242,0.18)" stroke-width="1"/>
+                      <rect x="32" y="226" width="12" height="12" rx="3" fill="#E88D5A"/>
+                      <text x="52" y="236" class="svg-dark-num">19,6 ч/день (34,4% смены) на дозвоны</text>
+                      <text x="52" y="256" class="svg-dark-muted">883 попытки в день (9,2 × 96), в среднем 1,33 мин на попытку</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <nav class="story-tabs" aria-label="Главы разбора аутсорса">
+                  <a class="story-tab" href="#story-evening" data-story-tab aria-current="step">01 Вечерняя волна</a>
+                  <a class="story-tab" href="#story-sla" data-story-tab>02 Пропасть SLA</a>
+                  <a class="story-tab" href="#story-paradox" data-story-tab>03 57 против 48 ч</a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран 4: Интерактивная воронка (Интерактив №2) -->
+        <section class="section-light" id="funnel" aria-labelledby="funnel-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="section-kicker">Конверсия по сегментам</p>
+              <span class="section-rule scroll-scale-rule" aria-hidden="true"></span>
+              <h2 class="section-title" id="funnel-heading">
+                <span class="mask-line"><span>Горячие заявки оплачивают в 6,1 раза чаще.</span></span>
+                <span class="mask-line"><span>Их ведут в приоритетной очереди</span></span>
+              </h2>
+              <p class="section-lead">
+                Тёплые контакты и горячие заявки считаются раздельно. Переключайте сегменты, чтобы сравнить прохождение трёх ступеней за 14 дней.
+              </p>
+            </div>
+
+            <div class="funnel-head-row">
+              <div class="segmented" role="group" aria-label="Выбор сегмента воронки">
+                <button type="button" class="segmented-btn is-active" data-funnel-btn="warm" aria-pressed="true">Тёплые контакты</button>
+                <button type="button" class="segmented-btn" data-funnel-btn="hot" aria-pressed="false">Горячие заявки</button>
+              </div>
+              <span class="multiplier-chip tabular-sans">Горячие выше в 6,1× (43% против 7%)</span>
+              <p class="sr-only" id="funnel-live-status" aria-live="polite">
+                Тёплые контакты: 64 диалога, 18 заказов, 7 полных оплат из 100.
+              </p>
+            </div>
+
+            <div class="funnel-grid">
+              <div class="panel">
+                <p class="print-only-series" data-funnel-active-title>Активный сегмент: Тёплые контакты</p>
+                <svg
+                  id="funnel-svg"
+                  class="funnel-svg"
+                  data-series="warm"
+                  viewBox="0 0 600 264"
+                  role="img"
+                  aria-labelledby="funnel-svg-title funnel-svg-desc"
+                >
+                  <title id="funnel-svg-title">Воронка продаж на 100 обращений за 14 дней</title>
+                  <desc id="funnel-svg-desc" data-funnel-summary>Тёплые контакты: 7% полных оплат за 14 дней (≈ 12,3 оплаты/день в августе). Три ступени: 64 диалога, 18 заказов, 7 полных оплат из 100.</desc>
+
+                  <!-- Ступень 0: База 100 -->
+                  <text x="12" y="28" class="chart-axis">Входящие (база)</text>
+                  <text x="588" y="28" text-anchor="end" class="chart-micro" data-funnel-pct="base">100%</text>
+                  <rect class="funnel-bar-track" x="12" y="36" width="510" height="24" rx="6"/>
+                  <rect class="funnel-bar-fill" data-funnel-bar="base" x="12" y="36" width="510" height="24" rx="6"/>
+                  <text x="588" y="53" text-anchor="end" class="chart-num" data-funnel-val="base">100</text>
+
+                  <!-- Ступень 1: Диалог -->
+                  <text x="12" y="92" class="chart-axis">1. Начали диалог</text>
+                  <text x="588" y="92" text-anchor="end" class="chart-micro" data-funnel-pct="dialog">64% от входящих</text>
+                  <rect class="funnel-bar-track" x="12" y="100" width="510" height="24" rx="6"/>
+                  <rect class="funnel-bar-fill" data-funnel-bar="dialog" x="12" y="100" width="326.4" height="24" rx="6"/>
+                  <text x="588" y="117" text-anchor="end" class="chart-num" data-funnel-val="dialog">64</text>
+
+                  <!-- Ступень 2: Заказ / предоплата -->
+                  <text x="12" y="156" class="chart-axis">2. Заказ и предоплата</text>
+                  <text x="588" y="156" text-anchor="end" class="chart-micro" data-funnel-pct="order">28,1% от диалога</text>
+                  <rect class="funnel-bar-track" x="12" y="164" width="510" height="24" rx="6"/>
+                  <rect class="funnel-bar-fill" data-funnel-bar="order" x="12" y="164" width="91.8" height="24" rx="6"/>
+                  <text x="588" y="181" text-anchor="end" class="chart-num" data-funnel-val="order">18</text>
+
+                  <!-- Ступень 3: Полная оплата -->
+                  <text x="12" y="220" class="chart-axis">3. Полная оплата за 14 дней</text>
+                  <text x="588" y="220" text-anchor="end" class="chart-micro" data-funnel-pct="paid">38,9% от заказа</text>
+                  <rect class="funnel-bar-track" x="12" y="228" width="510" height="24" rx="6"/>
+                  <rect class="funnel-bar-fill" data-funnel-bar="paid" x="12" y="228" width="35.7" height="24" rx="6"/>
+                  <text x="588" y="245" text-anchor="end" class="chart-num" data-funnel-val="paid">7</text>
+                </svg>
+                <p class="funnel-sep-note">
+                  Серии «Тёплые контакты» и «Горячие заявки» показаны отдельно. В исходных данных нет дедупликации по уникальным клиентам. Базы не суммируются.
+                </p>
+              </div>
+
+              <div class="panel funnel-summary-stack">
+                <div class="funnel-metrics-list">
+                  <div class="kpi-box">
+                    <p class="kpi-label">Итоговая оплата</p>
+                    <p class="kpi-value tabular is-petrol" id="funnel-cr-val" data-numeric-val="7">7%</p>
+                    <p class="kpi-sub">за 14 дней от 100</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Оплат в день (август)</p>
+                    <p class="kpi-value tabular" id="funnel-aug-payments"><span class="approx-glyph">≈</span> <span id="funnel-aug-payments-num" data-numeric-val="12.3">12,3</span></p>
+                    <p class="kpi-sub">расчёт от фона августа</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Диалог в заказ</p>
+                    <p class="kpi-value tabular" id="funnel-order-from-dialog" data-numeric-val="28.1">28,1%</p>
+                    <p class="kpi-sub">шаг 1 к шагу 2</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Заказ в оплату</p>
+                    <p class="kpi-value tabular" id="funnel-paid-from-order" data-numeric-val="38.9">38,9%</p>
+                    <p class="kpi-sub">шаг 2 к шагу 3</p>
+                  </div>
+                </div>
+
+                <div class="funnel-takeaway stack-slot">
+                  <p data-funnel-note="warm" class="is-active" aria-hidden="false">
+                    Тёплый поток даёт основной объём сделок за счёт масштаба: около 12,3 полных оплат в день в августе. Здесь работают быстрое вечернее касание и системный дожим в первые 48 часов.
+                  </p>
+                  <p data-funnel-note="hot" aria-hidden="true">
+                    Горячие заявки конвертируются в полную оплату в 6,1 раза выше тёплых: 43% против 7%. Отдавать их автоответчику на 8 часов 40 минут означает терять самые готовые к оплате сделки.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран 5: Калькулятор собственного штата (Интерактив №3) -->
+        <section class="section-light" id="staffing" aria-labelledby="staffing-heading">
+          <div class="container">
+            <div class="section-header" data-reveal>
+              <p class="section-kicker">Модель собственного штата</p>
+              <span class="section-rule scroll-scale-rule" aria-hidden="true"></span>
+              <h2 class="section-title" id="staffing-heading">
+                <span class="mask-line"><span>Точка баланса: 7 менеджеров в смене,</span></span>
+                <span class="mask-line"><span>10 человек в базе и 12 с резервом</span></span>
+              </h2>
+              <p class="section-lead">
+                Двигайте размер ежедневной смены от 4 до 12 человек и переключайте график 5/2 или 6/1. Расчёт привязан к потребности 48 ч/день (336 ч/нед) и норме 7 полезных часов на менеджера.
+              </p>
+            </div>
+
+            <div class="calc-layout">
+              <div class="panel calc-control-block">
+                <div>
+                  <div class="slider-header">
+                    <label class="slider-label" for="shift-slider">Менеджеров в ежедневной смене</label>
+                    <span class="slider-readout tabular" id="calc-shift-count">7</span>
+                  </div>
+
+                  <div class="slider-row">
+                    <button type="button" class="stepper-btn" id="shift-dec" aria-label="Уменьшить число менеджеров в смене на один">−</button>
+                    <input
+                      class="shift-range"
+                      type="range"
+                      id="shift-slider"
+                      min="4"
+                      max="12"
+                      step="1"
+                      value="7"
+                      aria-valuemin="4"
+                      aria-valuemax="12"
+                      aria-valuenow="7"
+                      aria-valuetext="7 менеджеров в смене, статус Баланс"
+                    >
+                    <button type="button" class="stepper-btn" id="shift-inc" aria-label="Увеличить число менеджеров в смене на один">+</button>
+                  </div>
+
+                  <div class="preset-row" role="group" aria-label="Быстрый выбор размера смены">
+                    <button type="button" class="preset-btn" data-shift-preset="5" aria-pressed="false">5 · Дефицит</button>
+                    <button type="button" class="preset-btn is-active" data-shift-preset="7" aria-pressed="true">7 · Баланс</button>
+                    <button type="button" class="preset-btn" data-shift-preset="9" aria-pressed="false">9 · Резерв</button>
+                    <button type="button" class="preset-btn" data-shift-preset="12" aria-pressed="false">12 · Макс</button>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="slider-label">График работы команды</p>
+                  <div class="segmented" role="group" aria-label="Выбор графика работы">
+                    <button type="button" class="segmented-btn is-active" data-schedule-btn="52" aria-pressed="true">5/2 · 35 ч/нед</button>
+                    <button type="button" class="segmented-btn" data-schedule-btn="61" aria-pressed="false">6/1 · 42 ч/нед</button>
+                  </div>
+
+                  <div class="schedule-note stack-slot">
+                    <p data-schedule-note="52" class="is-active" aria-hidden="false">
+                      Базовый вариант 5/2: 336 ч/нед / 35 ч = 9,6 (10 человек в базе). С резервом +20% выходит 12 человек. Это те же 12 ставок, что сейчас у аутсорса.
+                    </p>
+                    <p data-schedule-note="61" aria-hidden="true">
+                      Альтернативный вариант 6/1: 336 ч/нед / 42 ч = 8,0 (8 человек по часам, 9 при ровной смене 7 человек). С резервом +20% выходит 10 человек.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="norm-reference">
+                  <p class="norm-reference-title">Нормативный штат под 48 ч/день (336 ч/нед)</p>
+                  <div class="norm-reference-grid">
+                    <div>
+                      <div class="norm-item-label">Базовый расчёт</div>
+                      <div class="norm-item-val tabular" id="calc-norm-base">10 чел.</div>
+                    </div>
+                    <div>
+                      <div class="norm-item-label">С резервом +20%</div>
+                      <div class="norm-item-val tabular" id="calc-norm-reserve">12 чел. (+25%: 12–13)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="status-row">
+                  <div>
+                    <p class="kpi-label">Режим выбранной смены</p>
+                    <p class="sr-only" id="staffing-live-status" aria-live="polite">
+                      Смена 7 чел., график 5/2: 6,86 ч на человека, статус Баланс, штат 10 в базе и 12 с резервом.
+                    </p>
+                  </div>
+                  <span class="status-flap" id="calc-status-badge" data-status="balance">Баланс</span>
+                </div>
+
+                <p class="status-desc" id="calc-status-desc">
+                  Смена закрывает 48 часов в день без перегрузки. Запас в 2% страхует короткие всплески внутри вечера.
+                </p>
+
+                <div class="kpi-grid">
+                  <div class="kpi-box">
+                    <p class="kpi-label">Нагрузка на 1 менеджера</p>
+                    <p class="kpi-value tabular" id="calc-hours-val">6,86 ч</p>
+                    <p class="kpi-sub">норма полезной работы 7,00 ч</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Загрузка от нормы 7 ч</p>
+                    <p class="kpi-value tabular" id="calc-load-pct">98%</p>
+                    <p class="kpi-sub">цель: до 100% без переработки</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">Штат под выбранную смену</p>
+                    <p class="kpi-value tabular is-petrol" id="calc-scenario-base">10 чел.</p>
+                    <p class="kpi-sub">без резерва на отпуска</p>
+                  </div>
+
+                  <div class="kpi-box">
+                    <p class="kpi-label">С резервом +20%</p>
+                    <p class="kpi-value tabular" id="calc-scenario-reserve">12 чел.</p>
+                    <p class="kpi-sub">отпуска, болезни, микропики</p>
+                  </div>
+                </div>
+
+                <div class="gauge-wrap">
+                  <svg
+                    id="staffing-svg"
+                    class="staffing-svg"
+                    data-status="balance"
+                    viewBox="0 0 600 132"
+                    role="img"
+                    aria-labelledby="staffing-svg-title"
+                  >
+                    <title id="staffing-svg-title">Индикатор нагрузки менеджера в смене относительно нормы 7 часов</title>
+
+                    <text x="24" y="20" class="chart-micro" data-gauge-caption>
+                      В смене 7 чел. · 6,86 ч/чел при норме 7 ч
+                    </text>
+
+                    <!-- Зона нормы до 7 ч (7/12 от 552 = 322) -->
+                    <rect x="24" y="42" width="552" height="24" rx="6" fill="#EAECE8"/>
+                    <rect x="346" y="42" width="230" height="24" rx="6" fill="#F9EBE2"/>
+
+                    <!-- Активная полоса нагрузки (6,86/12 от 552 = 315,6) -->
+                    <rect class="gauge-fill-bar" data-gauge-fill x="24" y="42" width="315.6" height="24" rx="6"/>
+
+                    <!-- Линия нормы 7,0 ч (x = 24 + 322 = 346) -->
+                    <line x1="346" y1="32" x2="346" y2="76" stroke="#141C26" stroke-width="2" stroke-dasharray="4 3"/>
+                    <text x="346" y="92" text-anchor="middle" class="chart-axis">Норма 7 ч</text>
+
+                    <!-- Маркер текущего значения -->
+                    <g class="gauge-marker" data-gauge-marker transform="translate(339.6 0)">
+                      <circle cx="0" cy="54" r="7" fill="#FFFFFF" stroke="#141C26" stroke-width="2.5"/>
+                    </g>
+
+                    <text x="339.6" y="118" text-anchor="middle" class="chart-num" data-gauge-label>
+                      6,86 ч (98%)
+                    </text>
+
+                    <!-- Шкала 0 и 12 ч -->
+                    <text x="24" y="92" class="chart-micro">0 ч</text>
+                    <text x="576" y="92" text-anchor="end" class="chart-micro">12 ч (перегрузка)</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <details class="assumptions-box">
+              <summary>Формулы и границы исходных данных</summary>
+              <div class="assumptions-body">
+                <ul>
+                  <li>Расчётная потребность: 48 ч/день × 7 дней = 336 ч/нед. Один штатный менеджер даёт 7 полезных часов за смену.</li>
+                  <li>Ежедневная смена: 48 / 7 = 6,86 менеджера, округляем до 7 человек (98% от нормы).</li>
+                  <li>График 5/2 (35 ч/нед): 336 / 35 = 9,6 (10 человек в базе). С резервом +20%: 9,6 × 1,2 = 11,52 (12 человек; диапазон 12–13 при резерве +20–25%).</li>
+                  <li>График 6/1 (42 ч/нед): 336 / 42 = 8,0 (8 человек по часам, 9 при ровной смене 7 человек). С резервом +20%: 10 человек.</li>
+                  <li>Пик запуска (2 дня, от 176 тёплых в августе): 48 × 420 / 176 / 7 = 16,4 (округляем вверх до 17 человек в смене в среднем) и 7 × 690 / 176 = 27,4 (до 28 в пик).</li>
+                  <li>В исходных данных нет среднего чека и бюджета ФОТ. Модель опирается только на факты по потоку, времени ответа и конверсиям.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Экран 6: Curtain Verdict Footer -->
+    <footer class="curtain-footer" id="verdict" aria-labelledby="verdict-heading">
+      <div class="container">
+        <div class="verdict-top">
+          <div>
+            <p class="section-kicker">Итоговое решение</p>
+            <h2 class="verdict-title" id="verdict-heading">
+              Три этапа перехода на свой отдел продаж
+            </h2>
+            <p class="verdict-lead">
+              Закрывайте вечернее окно 18:30–22:30 и горячие заявки (43% оплат) своей сменой. Под 48 ч/день на графике 5/2 нужно 10 человек в базе и 12 с резервом +20% (на 6/1: 8 и 10).
+            </p>
+          </div>
+
+          <div class="verdict-actions">
+            <a class="btn btn-light" href="#verdict-heading" data-open-verdict>
+              Показать рекомендацию
+            </a>
+            <button type="button" class="btn btn-ghost-dark" data-print-report>
+              Распечатать отчёт
+            </button>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <p class="roadmap-phase">Этап 1</p>
+            <h3>Вечернее ядро 14:00–23:00</h3>
+            <p>
+              Своя вечерняя группа забирает 64% спроса и переводит горячие заявки (43% оплат) на живой ответ за 15 минут.
+            </p>
+          </article>
+
+          <article class="roadmap-card">
+            <p class="roadmap-phase">Этап 2</p>
+            <h3>Штат 10 база и 12 с резервом</h3>
+            <p>
+              На графике 5/2 семь человек в ежедневной смене дают 98% загрузки. При этом 12 ставок равны текущему объёму аутсорса.
+            </p>
+          </article>
+
+          <article class="roadmap-card">
+            <p class="roadmap-phase">Этап 3</p>
+            <h3>Гибкий буфер на 2 дня запуска</h3>
+            <p>
+              Всплески до 690 тёплых и 86 горячих заявок закрывают временным усилением смен без найма 17–28 ставок в постоянный штат.
+            </p>
+          </article>
+        </div>
+
+        <div class="footer-bottom">
+          <p>NovaSkill · Аналитический отчёт для коммерческого директора</p>
+          <p>Расчётная база: июнь–август · 48 ч/день · 7 полезных часов за смену</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Нативный <dialog> «Показать рекомендацию» (Интерактив №4) -->
+  <dialog class="verdict-dialog" id="verdict-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <p class="section-kicker">Управленческий вывод</p>
+          <h2 class="dialog-title" id="dialog-title">Рекомендация для NovaSkill</h2>
+        </div>
+        <button type="button" class="dialog-close" data-close-verdict aria-label="Закрыть окно рекомендации">
+          Закрыть
+        </button>
+      </div>
+
+      <div class="dialog-verdict-box">
+        <p id="verdict-summary-text">
+          NovaSkill стоит переходить на свой отдел продаж поэтапно: сначала закрыть вечернее окно с 18:30 до 22:30 и горячие заявки (43% оплат против 7% у тёплых). Под нагрузку 48 ч/день (7 менеджеров в смене по 7 полезных часов) на графике 5/2 нужно 10 человек в базе и 12 с резервом +20% (на 6/1: 8 в базе и 10 с резервом). Двухдневные пики запусков (420–690 тёплых контактов и до 86 горячих) выгоднее закрывать временным усилением при ровном постоянном ФОТ.
+        </p>
+      </div>
+
+      <div class="dialog-facts">
+        <div class="dialog-fact">
+          <div class="dialog-fact-label">База / Резерв (+20%) на 5/2</div>
+          <div class="dialog-fact-val tabular">10 / 12 чел.</div>
+        </div>
+        <div class="dialog-fact">
+          <div class="dialog-fact-label">База / Резерв (+20%) на 6/1</div>
+          <div class="dialog-fact-val tabular">8 / 10 чел.</div>
+        </div>
+        <div class="dialog-fact">
+          <div class="dialog-fact-label">Точка баланса смены</div>
+          <div class="dialog-fact-val tabular">7 чел. (6,86 ч · 98%)</div>
+        </div>
+        <div class="dialog-fact">
+          <div class="dialog-fact-label">Приоритет вечерней смены</div>
+          <div class="dialog-fact-val tabular">64% потока · 43% CR горячих</div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-light" id="copy-verdict-btn">
+          Скопировать вывод (3 предложения)
+        </button>
+        <span class="copy-status" id="copy-verdict-status" aria-live="polite"></span>
+      </div>
+
+      <div class="copy-fallback" id="copy-fallback-box" hidden>
+        <label class="sr-only" for="copy-fallback-text">Текст итогового вывода для копирования</label>
+        <textarea id="copy-fallback-text" readonly></textarea>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
